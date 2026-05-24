@@ -1,205 +1,312 @@
-# 🚗 Carpooling Coordinator 
+# Rideshare Carpooling System
 
-A full-stack CRUD application built with **HTML/CSS/JS** frontend,
-**FastAPI (Python)** backend, and **MySQL** database.
+A full-stack CRUD application built with HTML, CSS, JavaScript, FastAPI (Python), and MySQL.  
+The system allows drivers to post rides, riders to book seats, and administrators to manage rides, bookings, and users through a responsive dashboard.
 
 ---
 
-## 📁 Folder Structure
+## Folder Structure
 
-```
-carpooling/
+```bash
+Rideshare-Carpool/
 ├── frontend/
-│   ├── index.html      ← UI — tabs for Rides, Drivers, Riders
-│   ├── style.css       ← Dark dashboard theme
-│   └── app.js          ← All fetch() calls to FastAPI
+│   ├── index.html
+│   ├── style.css
+│   └── app.js
 │
 ├── backend/
-│   ├── main.py         ← FastAPI app — all CRUD endpoints
-│   ├── config.py       ← MySQL connection settings  ← EDIT THIS
+│   ├── main.py
+│   ├── config.py
 │   └── requirements.txt
 │
-└── database/
-    └── schema.sql      ← Create tables + insert sample data
+├── database/
+│   └── schema.sql
+│
+└── README.md
 ```
 
 ---
 
-## 🗄️ Database Schema
+## Database Schema
 
-```
-drivers  ─────────────────────────────────────
-  id, name, phone, email, vehicle, license_no
+```text
+drivers
+  id, name, phone, email, vehicle, license_no, password
 
-riders  ──────────────────────────────────────
-  id, name, phone, email
+riders
+  id, name, phone, email, password
 
-rides  ───────────────────────────────────────
+rides
   id, driver_id (FK), rider_id (FK),
   pickup_point, dropoff_point, departure_time,
-  total_seats, seats_available, fare_per_seat, status
+  total_seats, seats_available,
+  fare_per_seat, status
+
+bookings
+  booking_id, ride_id (FK), rider_id (FK),
+  seats_booked, total_fare,
+  booking_status, booked_at
 ```
 
 ---
 
-## ⚙️ Setup Instructions (Step by Step)
+## Features
 
-### Step 1 — Install Prerequisites
+### Driver Management
+- Add, edit, and delete drivers
+- Store vehicle and license information
+- Driver authentication
 
-Make sure you have:
-- **Python 3.10+** → https://python.org
-- **MySQL 8+**     → https://dev.mysql.com/downloads/
-- **VS Code** (or any editor)
+### Rider Management
+- Add, edit, and delete riders
+- Rider authentication
+
+### Ride Management
+- Create rides
+- Update ride details
+- Delete rides
+- Automatic seat tracking
+- Ride status management:
+  - Available
+  - Full
+  - Completed
+  - Cancelled
+
+### Booking System
+- Book rides with seat selection
+- Automatic fare calculation
+- Real-time seat updates
+- Booking cancellation
+- Booking history tracking
+- Revenue statistics
+- Booking timestamps
+
+### Dashboard
+- Ride statistics
+- Booking analytics
+- API status monitoring
+- Responsive dark UI
 
 ---
 
-### Step 2 — Set Up the Database
+## Technologies Used
 
-Open MySQL Workbench or your terminal:
+### Frontend
+- HTML5
+- CSS3
+- JavaScript
+
+### Backend
+- FastAPI
+- Python
+
+### Database
+- MySQL
+
+---
+
+## Setup Instructions
+
+### Step 1 — Install Requirements
+
+Make sure you have:
+- Python 3.10+
+- MySQL 8+
+- VS Code or any code editor
+
+---
+
+### Step 2 — Configure the Database
+
+Open MySQL terminal:
 
 ```bash
 mysql -u root -p
 ```
 
-Then run the schema file:
+Create the database:
 
-```bash
-mysql -u root -p < database/schema.sql
+```sql
+CREATE DATABASE carpooling_db;
 ```
 
-This will:
-1. Create database `carpooling_db`
-2. Create tables: `drivers`, `riders`, `rides`
-3. Insert 8 sample rides with 4 drivers and 5 riders
+Import the schema file:
 
-✅ Verify: `USE carpooling_db; SHOW TABLES;`
+```bash
+mysql -u root -p carpooling_db < database/schema.sql
+```
+
+Verify:
+
+```sql
+USE carpooling_db;
+SHOW TABLES;
+```
 
 ---
 
-### Step 3 — Configure Database Password
+### Step 3 — Configure Database Credentials
 
-Open `backend/config.py` and update:
+Open:
+
+```text
+backend/config.py
+```
+
+Update:
 
 ```python
 DB_CONFIG = {
-    "host":     "localhost",
-    "port":     3306,
-    "user":     "root",
-    "password": "YOUR_MYSQL_PASSWORD",   # ← change this
-    "database": "carpooling_db",
+    "host": "localhost",
+    "port": 3306,
+    "user": "root",
+    "password": "YOUR_PASSWORD",
+    "database": "carpooling_db"
 }
 ```
 
 ---
 
-### Step 4 — Install Python Dependencies
+### Step 4 — Install Backend Dependencies
 
 ```bash
 cd backend
 pip install -r requirements.txt
 ```
 
-This installs:
-- `fastapi`              — web framework
-- `uvicorn`             — ASGI server to run FastAPI
-- `mysql-connector-python` — MySQL driver
-- `pydantic`            — data validation
+Installed packages:
+- fastapi
+- uvicorn
+- mysql-connector-python
+- pydantic
 
 ---
 
-### Step 5 — Start the FastAPI Server
+### Step 5 — Run the FastAPI Server
 
 ```bash
-cd backend
 uvicorn main:app --reload
 ```
 
-You should see:
-```
-INFO:     Uvicorn running on http://127.0.0.1:8000
-INFO:     Application startup complete.
-```
+Backend URL:
 
-✅ Test it: Open http://localhost:8000 → should show `{"message":"Carpooling Coordinator API is running 🚗"}`
-
-✅ API Docs: Open http://localhost:8000/docs → interactive Swagger UI
-
----
-
-### Step 6 — Open the Frontend
-
-Just open the HTML file directly in your browser:
-
-```
-frontend/index.html  →  double-click or drag into Chrome/Firefox
+```text
+http://localhost:8000
 ```
 
-> No server needed for the frontend — it runs as a plain HTML file
-> and calls your FastAPI backend via fetch().
+Swagger API Documentation:
 
----
-
-## 🔄 How Data Flows (Integration)
-
-```
-Browser (index.html)
-   │
-   │  fetch("http://localhost:8000/rides", { method: "POST", body: ... })
-   ▼
-FastAPI (main.py)  ←── Pydantic validates the JSON body
-   │
-   │  mysql.connector.connect(**DB_CONFIG)
-   │  cursor.execute("INSERT INTO rides ...")
-   ▼
-MySQL (carpooling_db.rides)  ←── data stored permanently
-   │
-   └──► FastAPI returns { "message": "Ride created", "id": 9 }
-         │
-         └──► app.js shows ✓ success message + reloads table
+```text
+http://localhost:8000/docs
 ```
 
 ---
 
-## 🧪 CRUD Operations Summary
+### Step 6 — Run the Frontend
 
-| Operation | HTTP Method | Endpoint         | SQL              |
-|-----------|-------------|------------------|------------------|
-| Create    | POST        | /rides           | INSERT INTO rides |
-| Read      | GET         | /rides           | SELECT * FROM rides JOIN drivers |
-| Update    | PUT         | /rides/{id}      | UPDATE rides SET ... WHERE id=? |
-| Delete    | DELETE      | /rides/{id}      | DELETE FROM rides WHERE id=? |
+Open:
 
-Same pattern applies for `/drivers` and `/riders`.
+```text
+frontend/index.html
+```
+
+using Live Server or any browser.
 
 ---
 
-## 🐛 Troubleshooting
+## Application Flow
 
-| Problem | Fix |
-|---------|-----|
-| "API offline" in nav | Make sure `uvicorn main:app --reload` is running |
-| MySQL connection error | Check password in `config.py` and that MySQL service is running |
-| CORS error in browser | FastAPI already has CORS enabled for `*` — check the URL in `app.js` |
-| Module not found | Run `pip install -r requirements.txt` again |
-| Port 8000 in use | Use `uvicorn main:app --reload --port 8001` and update `API` in `app.js` |
+```text
+Frontend (HTML/CSS/JS)
+        │
+        │ fetch() requests
+        ▼
+FastAPI Backend (main.py)
+        │
+        │ SQL queries using mysql.connector
+        ▼
+MySQL Database
+        │
+        ▼
+JSON response returned to frontend
+```
 
 ---
 
-## 📌 API Quick Reference
+## CRUD Operations Summary
 
+| Operation | HTTP Method | Endpoint |
+|-----------|-------------|----------|
+| Create Ride | POST | /rides |
+| Get Rides | GET | /rides |
+| Update Ride | PUT | /rides/{id} |
+| Delete Ride | DELETE | /rides/{id} |
+
+Same structure applies for:
+- /drivers
+- /riders
+- /bookings
+
+---
+
+## API Quick Reference
+
+### Drivers
+
+```text
+GET    /drivers
+POST   /drivers
+PUT    /drivers/{id}
+DELETE /drivers/{id}
 ```
-GET    /drivers           → list all drivers
-POST   /drivers           → add driver
-PUT    /drivers/{id}      → update driver
-DELETE /drivers/{id}      → remove driver
 
-GET    /riders            → list all riders
-POST   /riders            → add rider
-PUT    /riders/{id}       → update rider
-DELETE /riders/{id}       → remove rider
+### Riders
 
-GET    /rides             → list all rides (with JOIN)
-POST   /rides             → post a new ride
-PUT    /rides/{id}        → update ride
-DELETE /rides/{id}        → delete ride
+```text
+GET    /riders
+POST   /riders
+PUT    /riders/{id}
+DELETE /riders/{id}
 ```
+
+### Rides
+
+```text
+GET    /rides
+POST   /rides
+PUT    /rides/{id}
+DELETE /rides/{id}
+```
+
+### Bookings
+
+```text
+GET    /bookings
+POST   /rides/{ride_id}/book
+DELETE /bookings/{booking_id}
+```
+
+---
+
+## UI Features
+
+- Responsive dashboard
+- Dark theme interface
+- Animated cards
+- Ride filtering
+- Booking analytics
+- Real-time updates
+
+---
+
+## Troubleshooting
+
+| Problem | Solution |
+|---------|----------|
+| API offline | Make sure uvicorn server is running |
+| MySQL connection error | Verify password in config.py |
+| Module not found | Run pip install -r requirements.txt |
+| Port 8000 busy | Use another port with uvicorn |
+| Frontend not loading data | Check API URL in app.js |
+
+
