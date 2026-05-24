@@ -1,0 +1,389 @@
+<!-- login.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RideShare Login</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:#f5f1ec;
+      overflow:hidden;
+    }
+
+    .container{
+      width:950px;
+      height:560px;
+      background:white;
+      border-radius:28px;
+      overflow:hidden;
+      display:flex;
+      box-shadow:0 20px 60px rgba(0,0,0,0.08);
+    }
+
+    /* LEFT PANEL */
+    .left{
+      flex:1;
+      background:linear-gradient(135deg,#111,#2d2d2d);
+      color:white;
+      padding:50px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      position:relative;
+    }
+
+    .logo{
+      position:absolute;
+      top:35px;
+      left:40px;
+      font-size:24px;
+      font-weight:700;
+    }
+
+    .logo span{
+      color:#3ecf8e;
+    }
+
+    .left h1{
+      font: size 40px;
+      line-height:1.1;
+      margin-bottom:18px;
+    }
+
+    .left p{
+      color:#cfcfcf;
+      line-height:1.7;
+      font-size:15px;
+      width:90%;
+    }
+
+    .features{
+      margin-top:35px;
+    }
+
+    .feature{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:18px;
+      color:#f1f1f1;
+    }
+
+    .dot{
+      width:10px;
+      height:10px;
+      background:#3ecf8e;
+      border-radius:50%;
+    }
+
+    /* RIGHT PANEL */
+    .right{
+      flex:1;
+      padding:50px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:#fff;
+    }
+
+    .login-box{
+      width:100%;
+      max-width:360px;
+    }
+
+    .login-box h2{
+      font-size:34px;
+      color:#111;
+      margin-bottom:10px;
+    }
+
+    .login-box p{
+      color:#777;
+      margin-bottom:28px;
+      font-size:14px;
+    }
+
+    .role-switch{
+      display:flex;
+      background:#f2f2f2;
+      padding:5px;
+      border-radius:14px;
+      margin-bottom:24px;
+    }
+
+    .role-btn{
+      flex:1;
+      padding:12px;
+      border:none;
+      border-radius:10px;
+      cursor:pointer;
+      background:transparent;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    .active{
+      background:#111;
+      color:white;
+    }
+
+    .input-group{
+      margin-bottom:18px;
+    }
+
+    .input-group label{
+      display:block;
+      margin-bottom:8px;
+      font-size:14px;
+      font-weight:500;
+      color:#333;
+    }
+
+    .input-group input{
+      width:100%;
+      padding:14px;
+      border:1px solid #ddd;
+      border-radius:14px;
+      outline:none;
+      transition:0.3s;
+      font-size:14px;
+    }
+
+    .input-group input:focus{
+      border-color:#111;
+    }
+
+    .forgot{
+      text-align:right;
+      margin-bottom:20px;
+    }
+
+    .forgot a{
+      text-decoration:none;
+      color:#555;
+      font-size:13px;
+    }
+
+    .login-btn{
+      width:100%;
+      padding:15px;
+      border:none;
+      background:#111;
+      color:white;
+      border-radius:14px;
+      font-size:15px;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .login-btn:hover{
+      background:#222;
+    }
+
+    .signup{
+      text-align:center;
+      margin-top:22px;
+      color:#777;
+      font-size:14px;
+    }
+
+    .signup a{
+      color:#111;
+      font-weight:600;
+      text-decoration:none;
+    }
+
+    @media(max-width:900px){
+      .container{
+        flex-direction:column;
+        width:95%;
+        height:auto;
+      }
+
+      .left{
+        padding:60px 35px;
+      }
+
+      .right{
+        padding:40px 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- LEFT SIDE -->
+    <div class="left">
+
+      <div class="logo">Ride<span>Share</span></div>
+
+      <h1>Carpool Smarter Across Bangalore</h1>
+
+      <p>
+        Connect drivers and riders instantly with a modern ride-sharing platform
+        built for students, professionals and daily commuters.
+      </p>
+
+      <div class="features">
+        <div class="feature">
+          <div class="dot"></div>
+          <span>Secure ride booking</span>
+        </div>
+
+        <div class="feature">
+          <div class="dot"></div>
+          <span>Real-time availability</span>
+        </div>
+
+        <div class="feature">
+          <div class="dot"></div>
+          <span>Easy driver & rider management</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="right">
+
+      <div class="login-box">
+
+        <h2>Welcome Back</h2>
+        <p>Login as a Driver or Rider</p>
+
+        <!-- ROLE SWITCH -->
+        <div class="role-switch">
+          <button class="role-btn active" id="driverBtn">Driver</button>
+          <button class="role-btn" id="riderBtn">Rider</button>
+        </div>
+
+        <!-- FORM -->
+        <form>
+
+          <div class="input-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="Enter your email">
+          </div>
+
+          <div class="input-group">
+            <label>Password</label>
+            <input type="password" placeholder="Enter your password">
+          </div>
+
+          <div class="forgot">
+            <a href="#">Forgot Password?</a>
+          </div>
+
+          <button class="login-btn">
+            Login as Driver
+          </button>
+
+        </form>
+
+        <div class="signup">
+          Don't have an account?
+          <a href="#">Create Account</a>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+const driverBtn = document.getElementById("driverBtn");
+const riderBtn = document.getElementById("riderBtn");
+const loginBtn = document.querySelector(".login-btn");
+
+driverBtn.addEventListener("click", () => {
+    driverBtn.classList.add("active");
+    riderBtn.classList.remove("active");
+    loginBtn.innerText = "Login as Driver";
+});
+
+riderBtn.addEventListener("click", () => {
+    riderBtn.classList.add("active");
+    driverBtn.classList.remove("active");
+    loginBtn.innerText = "Login as Rider";
+});
+
+loginBtn.addEventListener("click", async (e) => {
+
+    e.preventDefault();
+
+    const email =
+        document.querySelector('input[type="email"]').value;
+
+    const password =
+        document.querySelector('input[type="password"]').value;
+
+    const role =
+        driverBtn.classList.contains("active")
+        ? "driver"
+        : "rider";
+
+    try {
+
+        const response = await fetch(
+            "http://127.0.0.1:8000/login",
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    email: email,
+                    password: password,
+                    role: role
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        console.log(data);
+
+        if (response.ok) {
+
+            alert(data.message);
+
+            window.location.href = "index.html";
+
+        } else {
+
+            alert(data.detail || "Login failed");
+        }
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert("Cannot connect to backend server");
+    }
+});
+
+</script>

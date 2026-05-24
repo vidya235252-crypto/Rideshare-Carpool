@@ -1,12 +1,9 @@
-# ================================================================
-#  backend/config.py
-#  Database connection settings — edit these to match your MySQL setup
-# ================================================================
+
 
 DB_CONFIG = {
-    "host":     "localhost",   # MySQL server host
-    "port":     3306,          # default MySQL port
-    "user":     "root",        # your MySQL username
+    "host":     "localhost",   
+    "port":     3306,          
+    "user":     "root",        
     "password": "root",  
     "database": "carpooling_db",
 }
