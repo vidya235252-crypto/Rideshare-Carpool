@@ -1,4 +1,4 @@
-# 🚗 Carpooling Coordinator — DBMS Mini Project
+# 🚗 Carpooling Coordinator 
 
 A full-stack CRUD application built with **HTML/CSS/JS** frontend,
 **FastAPI (Python)** backend, and **MySQL** database.
